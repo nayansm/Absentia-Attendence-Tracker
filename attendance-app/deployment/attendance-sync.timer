@@ -1,0 +1,11 @@
+[Unit]
+Description=Run SIBM Nagpur Moodle Attendance Sync 4 times daily
+
+[Timer]
+OnCalendar=*-*-* 08,13,18,22:00:00
+RandomizedDelaySec=120
+Persistent=true
+Unit=attendance-sync.service
+
+[Install]
+WantedBy=timers.target

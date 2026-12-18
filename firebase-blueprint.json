@@ -1,0 +1,245 @@
+{
+  "entities": {
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Synced student academic profile, portal User ID, CR-80 Digital ID Card details, CGPA, and overall attendance summary for ABSENTIA SIBM Nagpur.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the student owner",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Student Moodle / Portal User ID",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "authEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified Google account email used to authenticate",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "credentialStatus": {
+          "type": "string",
+          "description": "Authentication security status (e.g. Google Verified · Device Keystore; plaintext passwords are never stored)",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Student full name",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "prn": {
+          "type": "string",
+          "description": "Symbiosis Permanent Registration Number (PRN)",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "programme": {
+          "type": "string",
+          "description": "Academic programme (e.g. MBA)",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "batch": {
+          "type": "string",
+          "description": "Batch duration (e.g. 2026 - 2028)",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "dob": {
+          "type": "string",
+          "description": "Date of birth displayed on the Digital ID Card",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "cgpa": {
+          "type": "string",
+          "description": "Current cumulative grade point average",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "bloodGroup": {
+          "type": "string",
+          "description": "Student blood group",
+          "minLength": 1,
+          "maxLength": 15
+        },
+        "emergencyContact": {
+          "type": "string",
+          "description": "Emergency contact phone number",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "favouriteColour": {
+          "type": "string",
+          "description": "ID card personal field: Favourite Colour",
+          "maxLength": 60
+        },
+        "hobby": {
+          "type": "string",
+          "description": "ID card personal field: Hobby",
+          "maxLength": 80
+        },
+        "hostelTokenNo": {
+          "type": "string",
+          "description": "Hostel mess token number",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "hostelRoomNo": {
+          "type": "string",
+          "description": "Hostel room number",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "address": {
+          "type": "string",
+          "description": "Hostel or residential address",
+          "maxLength": 260
+        },
+        "selectedSpecialisation": {
+          "type": "string",
+          "description": "Selected MBA specialisation",
+          "maxLength": 80
+        },
+        "selectedCourseCount": {
+          "type": "integer",
+          "description": "Total number of enrolled MBA Semester 2 courses"
+        },
+        "setupCompleted": {
+          "type": "boolean",
+          "description": "Whether initial course selection setup has been completed"
+        },
+        "overallPercentage": {
+          "type": "number",
+          "description": "Overall attendance percentage across all recorded courses (0 to 100), or null when no sessions recorded"
+        },
+        "totalPresent": {
+          "type": "integer",
+          "description": "Total present sessions logged"
+        },
+        "totalConducted": {
+          "type": "integer",
+          "description": "Total conducted sessions logged"
+        },
+        "coursesAbove": {
+          "type": "integer",
+          "description": "Number of courses meeting >= 75% attendance"
+        },
+        "coursesBelow": {
+          "type": "integer",
+          "description": "Number of courses falling below 75% attendance"
+        },
+        "hasCustomPhoto": {
+          "type": "boolean",
+          "description": "Whether student uploaded a custom portrait photo locally"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last sync timestamp"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "userId",
+        "authEmail",
+        "credentialStatus",
+        "fullName",
+        "prn",
+        "programme",
+        "batch",
+        "dob",
+        "cgpa",
+        "bloodGroup",
+        "emergencyContact",
+        "favouriteColour",
+        "hobby",
+        "hostelTokenNo",
+        "hostelRoomNo",
+        "address",
+        "selectedSpecialisation",
+        "selectedCourseCount",
+        "setupCompleted",
+        "overallPercentage",
+        "totalPresent",
+        "totalConducted",
+        "coursesAbove",
+        "coursesBelow",
+        "hasCustomPhoto",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized portal administrator allowed to review the student directory.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified administrator email address",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Administrator display name",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Static admin role marker"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "email",
+        "displayName",
+        "role",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/students/{studentUid}": {
+      "schema": {
+        "$ref": "#/entities/StudentRecord"
+      },
+      "description": "Student profile, User ID, Digital ID Card metadata, CGPA, and overall attendance record keyed by Firebase Auth UID. Readable and writable by owner or verified admin; listable strictly by verified admin."
+    },
+    "/admins/{adminUid}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Authorized administrator registry managed exclusively by the bootstrap administrator."
+    }
+  }
+}
